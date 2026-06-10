@@ -2,14 +2,23 @@
 
 
 ## Table of contents
+- [Cross Four-Bar Mechanism](#Cross Four-Bar Mechanism)
 - [Overview](#overview)
-- [How to structure after installing](#How-to-structure-after-installing)
+- [How to run the code](#How-to-run-the-code)
 - [Methodology](#methodology)
   - [Geometric ICR Estimation](#geometric-icr-estimation)
   
   - [Optimization](#Optimization)
-- [Results](#results)
+  - [Animation](#Animation)
 
+
+- []
+
+## Cross Four-Bar Knee Mechanism
+
+![Cross Four-Bar Mechanism](images/schematics.png)
+
+*Cross four-bar mechanism used to reproduce the varying Instantaneous Centre of Rotation (ICR) of the human knee.*
 
 
 ## Overview
@@ -42,9 +51,119 @@ for the study of knee biomechanics and the development of robotic systems capabl
 physiological knee motion.
 
 
-## How to structure after installing
+## How to Run the Code
+
+The project consists of three main stages:
+
+1. Geometric ICR Estimation
+2. Cross Four-Bar Mechanism Simulation
+3. Genetic Algorithm Optimization
+
+### Geometric ICR Estimation
+
+The geometric Instantaneous Centre of Rotation (ICR) trajectory is computed from experimental knee motion data.
+
+Implementation file:
+
+`kneeicrgeometric.m`
+
+Documentation:
+
+`Geometric Method for Knee ICR Estimation - Geometric_Method_ICR_Estimation.pdf`
+
+The required subject data are provided in the `data` folder.
+
+### Cross Four-Bar Mechanism Simulation
+
+The dynamic simulation of the cross four-bar knee mechanism is performed using:
+
+`main_prog1.m`
+
+This script initializes the mechanism parameters, computes the passive variables, and solves the dynamic equations of motion.
+
+Supporting files:
+
+- `modell1.m` - Dynamic model of the mechanism
+- `solv_qg1.m` - Computes passive joint variables from loop-closure equations
+- `sol_qg_dot1.m` - Computes passive joint velocities
+- `symbolic_model1.m` - Symbolic derivation of the model equations
+
+### Genetic Algorithm Optimization
+
+The optimization routine searches for the mechanism dimensions and angular offsets that best reproduce the geometric ICR trajectory.
+
+Optimization variables:
+
+- `ldc`
+- `lda`
+- `lab`
+- `lcb`
+- `alpha`
+- `beta`
+
+For each candidate mechanism:
+
+1. The loop-closure equations are solved.
+2. The passive joint variables are computed.
+3. The corresponding ICR trajectory is generated.
+4. The trajectory is compared with the geometric ICR trajectory.
+5. A contour-error metric is evaluated.
+6. The Genetic Algorithm minimizes this error.
+
+### Output
+
+The optimization produces:
+
+- Optimized mechanism dimensions
+- Optimized angular offsets
+- Cross four-bar ICR trajectory
+- Comparison plots between the geometric and optimized ICR trajectories
+- Contour-error metrics used to evaluate the quality of the fit
+
+
 
 ## Methodology
+
+### Code Structure
+The MATLAB implementation is organized around a set of interconnected scripts and functions that model, 
+simulate, and optimize the knee mechanism.
+
+### Main Simulation
+
+The main script initializes the mechanism parameters, loads the required data, computes 
+the passive variables, and performs the complete simulation workflow.
+
+main_prog2.m
+
+### Passive Joint Variable Computation
+
+The passive joint variables of the cross four-bar mechanism are obtained 
+from the loop-closure equations using:
+
+solv_qg1.m
+
+
+### Passive Joint Velocity Computation
+
+The passive joint velocities are computed through Jacobian-based constraint differentiation using:
+
+sol_qg_dot1.m
+
+### Dynamic Model
+
+The dynamic behaviour of the mechanism is described by:
+
+modell1.m
+
+which contains the equations of motion used during simulation.
+
+### Symbolic Model Generation
+
+The symbolic derivation of the dynamic equations and model parameters is implemented in:
+
+symbolic_model1.m
+
+
 ### Geometric ICR estimation
 To Refer the geometric icr method, please refer the  "Geometric Method for Knee ICR Estimation - Geometric_Method_ICR_Estimation.pdf"
 in the Documents Folder, the data for the computation is taken from the subjects in the data folder, for the code in 
@@ -52,7 +171,71 @@ matlab please refer "kneeicrgeometric.m" in optimization folder.
 
 ### Optimization
 
+The dimensions of the cross four-bar mechanism are optimized using a Genetic Algorithm (GA). 
+The optimization variables include the four link dimensions and the two angular offsets 
+defining the mechanism geometry:
+
+ldc, lda, lab, lcb, alpha, beta
+
+For each candidate mechanism, the passive joint variables are computed using the 
+loop-closure equations, and the resulting Instantaneous Centre of Rotation (ICR) trajectory is 
+generated throughout the knee flexion-extension cycle.
+
+The generated ICR trajectory is then compared with the geometric ICR trajectory 
+obtained from experimental knee data. A bidirectional contour-error metric is used to 
+quantify the similarity between the two trajectories. This metric evaluates the 
+nearest-neighbour distance from the four-bar trajectory to the geometric trajectory 
+and vice versa, providing a robust measure of trajectory similarity independent of point correspondence.
+
+Additional penalty terms are introduced to reject infeasible mechanisms, invalid loop-closure solutions, 
+degenerate ICR configurations, and unrealistic geometric proportions.
+
+The Genetic Algorithm iteratively evolves the population of candidate mechanisms and searches 
+for the set of parameters that minimizes the contour error between the geometric and mechanical ICR trajectories.
+
+### Animation
+
+
+The file `animation2.m` is used to visualize the motion of the optimized cross four-bar knee mechanism.
+
+This script shows the complete mechanism during the flexion-extension cycle, including the femur, tibia, crossed links, passive joint motion, and the angular offsets `alpha` and `beta`.
+
+Main purpose of this file:
+
+- Visualize the optimized cross four-bar mechanism
+- Check whether the mechanism motion is physically consistent
+- Observe the flexion-extension movement
+- Verify the passive joint motion obtained from the loop-closure equations
+- Support qualitative validation of the optimized knee model
 
 
 
+
+## Author
+
+**Kannan Vidyadhar**
+
+Master CORO-IMARO – Control and Robotics
+
+École Centrale de Nantes
+
+## Acknowledgements
+
+This project was developed as part of a Master's internship titled "Collaborative robot-based test bench for knee motion simulation and ICR detection",
+ cross four-bar mechanism design, Instantaneous Centre of Rotation (ICR) estimation, and 
+collaborative robot-based knee motion simulation.
+
+The internship is conducted under the supervision of:
+
+- Prof. Juan Sandoval
+- Prof. Yannick Aoustin
+- Prof. Med Amine Laribi
+
+The MATLAB framework and simulation architecture used in this project were developed based on 
+the modelling and simulation framework provided by Prof. Yannick Aoustin, which served as the 
+foundation for the implementation and development of the present work.
+
+
+
+*This repository is continuously updated as the internship progresses and new developments are implemented.*
 
