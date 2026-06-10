@@ -12,11 +12,11 @@
   - [Animation](#Animation)
 
 
-- []
+
 
 ## Cross Four-Bar Knee Mechanism
 
-![Cross Four-Bar Mechanism](images/schematics.png)
+![Cross Four-Bar Mechanism](Images/schematics.png)
 
 *Cross four-bar mechanism used to reproduce the varying Instantaneous Centre of Rotation (ICR) of the human knee.*
 
@@ -221,9 +221,8 @@ Master CORO-IMARO – Control and Robotics
 
 ## Acknowledgements
 
-This project was developed as part of a Master's internship titled "Collaborative robot-based test bench for knee motion simulation and ICR detection",
- cross four-bar mechanism design, Instantaneous Centre of Rotation (ICR) estimation, and 
-collaborative robot-based knee motion simulation.
+This project was developed as part of a Master's internship titled 
+"Collaborative robot-based test bench for knee motion simulation and ICR detection".
 
 The internship is conducted under the supervision of:
 
