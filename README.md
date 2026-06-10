@@ -43,9 +43,9 @@ physiological knee motion.
 
 ## How to structure after installing
 
-
-## Geometric ICR estimation
-
+## Methodology
+### Geometric ICR estimation
+Geometric 
 
 
 
