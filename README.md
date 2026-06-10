@@ -3,7 +3,7 @@
 
 ## Table of contents
 - [Overview](#overview)
-- [How to structure after installing](#How to structure after installing)
+- [How to structure after installing](#How-to-structure-after-installing)
 - [Methodology](#methodology)
   - [Geometric ICR Estimation](#geometric-icr-estimation)
   
