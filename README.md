@@ -3,6 +3,7 @@
 
 ## Table of contents
 - [Overview](#overview)
+- [How to structure after installing](## How to structure after installing)
 - [Methodology](#methodology)
   - [Geometric ICR Estimation](#geometric-icr-estimation)
   - [Cross Four-Bar Mechanism Modelling](#cross-four-bar-mechanism-modelling)
@@ -10,7 +11,7 @@
 
 
 
-##Overview
+## Overview
 
 This repository contains the MATLAB implementation developed as part of a master's 
 internship project focused on the modelling and simulation of human knee kinematics 
