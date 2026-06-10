@@ -3,10 +3,11 @@
 
 ## Table of contents
 - [Overview](#overview)
-- [How to structure after installing](##How to structure after installing)
+- [How to structure after installing](#How to structure after installing)
 - [Methodology](#methodology)
   - [Geometric ICR Estimation](#geometric-icr-estimation)
-  - [Cross Four-Bar Mechanism Modelling](#cross-four-bar-mechanism-modelling)
+  
+  - [Optimization](#Optimization)
 - [Results](#results)
 
 
@@ -45,7 +46,13 @@ physiological knee motion.
 
 ## Methodology
 ### Geometric ICR estimation
-Geometric 
+To Refer the geometric icr method, please refer the  "Geometric Method for Knee ICR Estimation - Geometric_Method_ICR_Estimation.pdf"
+in the Documents Folder, the data for the computation is taken from the subjects in the data folder, for the code in 
+matlab please refer "kneeicrgeometric.m" in optimization folder.
+
+### Optimization
+
+
 
 
 
