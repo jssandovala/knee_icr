@@ -2,7 +2,7 @@
 
 
 ## Table of contents
-- [Cross Four-Bar Mechanism](#Cross Four-Bar Mechanism)
+- [Cross Four-Bar Mechanism](#Cross-Four-Bar-Mechanism)
 - [Overview](#overview)
 - [How to run the code](#How-to-run-the-code)
 - [Methodology](#methodology)
